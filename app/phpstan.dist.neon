@@ -8,3 +8,8 @@ parameters:
         - config/
         - public/
         - src/
+        - tests/
+    ignoreErrors:
+        -
+            identifier: function.alreadyNarrowedType
+            path: tests/bootstrap.php
