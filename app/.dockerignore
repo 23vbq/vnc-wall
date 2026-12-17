@@ -1,0 +1,14 @@
+vendor
+var
+public/bundles
+
+.env.local
+.env.*.local
+
+Dockerfile
+.dockerignore
+
+.idea
+.vscode
+tests
+.phpunit.cache
