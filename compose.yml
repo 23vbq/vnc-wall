@@ -1,0 +1,20 @@
+name: vnc-wall
+
+services:
+
+  app:
+    build:
+      context: ./app
+      args:
+        BUILD_ENV: dev
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    volumes:
+      - ./app:/var/www/html
+    ports:
+      - "${HTTP_PORT:-8000}:80"
+    environment:
+      BUILD_ENV: dev
+      TZ: "Europe/Warsaw"
+    stdin_open: true
+    tty: true
