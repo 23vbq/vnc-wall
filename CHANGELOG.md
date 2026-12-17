@@ -10,4 +10,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Docker Compose development environment for the Symfony app (PHP 8.4, Apache)
+- Symfony 7.4 application skeleton in `app/`
 - Changelog
