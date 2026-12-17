@@ -103,6 +103,7 @@ jobs:
 
       - name: Comment coverage on pull request
         if: github.event_name == 'pull_request'
+        continue-on-error: true
         uses: marocchino/sticky-pull-request-comment@v2
         with:
           header: coverage
