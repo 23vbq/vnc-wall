@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PHP-CS-Fixer, PHPStan (level 6, Symfony extension) and PHPUnit with a kernel smoke test ([#2](https://github.com/23vbq/vnc-wall/pull/2))
 - CI workflow running PHP-CS-Fixer, PHPStan and PHPUnit, with a coverage summary on pull requests ([#2](https://github.com/23vbq/vnc-wall/pull/2))
 - Dependabot for Composer security updates and GitHub Actions version updates ([#2](https://github.com/23vbq/vnc-wall/pull/2))
+- PostgreSQL 18 database service in Docker Compose
+- Doctrine ORM with Doctrine Migrations
+- PHPStan Doctrine extension
 
 ### Changed
 
