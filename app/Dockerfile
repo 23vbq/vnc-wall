@@ -7,10 +7,10 @@ ARG GID=1000
 RUN a2enmod rewrite
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        git unzip libicu-dev libzip-dev \
+        git unzip libicu-dev libzip-dev libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 
-RUN docker-php-ext-install intl zip opcache
+RUN docker-php-ext-install intl zip opcache pdo_pgsql
 
 COPY docker/php.ini /usr/local/etc/php/php.ini
 
