@@ -14,7 +14,7 @@ A web application for viewing many screens at once — e.g. TVs and monitors acr
 
 ## Planned stack
 
-- PHP / Symfony, API Platform, Doctrine + MySQL 8
+- PHP / Symfony, Doctrine + PostgreSQL 18
 - Redis — frame and status exchange between the app and the worker
 - Capture worker (Python) — VNC connections and preview generation
 - Stimulus (Symfony UX), Docker Compose
