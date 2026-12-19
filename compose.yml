@@ -30,7 +30,7 @@ services:
       POSTGRES_PASSWORD: app
       TZ: "Europe/Warsaw"
     ports:
-      - "${DB_PORT:-5432}:5432"
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
     healthcheck:
       test: ["CMD", "pg_isready", "-d", "app", "-U", "app"]
       interval: 5s
