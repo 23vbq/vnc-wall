@@ -14,6 +14,8 @@ parameters:
         - public/
         - src/
         - tests/
+    excludePaths:
+        - config/reference.php
     ignoreErrors:
         -
             identifier: function.alreadyNarrowedType
