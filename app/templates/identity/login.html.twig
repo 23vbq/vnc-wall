@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Sign in{% endblock %}
+
+{% block body %}
+    <div class="grid min-h-screen place-items-center px-4 py-10">
+        <form method="post" class="flex w-[380px] max-w-full flex-col gap-[18px] rounded-[14px] border border-line bg-panel px-[34px] py-9 shadow-card">
+            <div class="mb-1">
+                <h1 class="text-[22px] font-bold tracking-[-0.01em] text-ink">Sign in</h1>
+                <p class="mt-[5px] text-[12.5px] text-muted">VNC Wall</p>
+            </div>
+
+            <div>
+                <label for="username" class="mb-1.5 block text-xs font-semibold text-label">Username</label>
+                <input type="text" id="username" name="_username" value="{{ last_username }}"
+                       autocomplete="username" required autofocus
+                       class="h-10 w-full rounded-lg border border-line px-[13px] text-[13.5px] text-ink outline-none transition focus:border-brand focus:ring-[3px] focus:ring-brand/10">
+            </div>
+
+            <div>
+                <label for="password" class="mb-1.5 block text-xs font-semibold text-label">Password</label>
+                <input type="password" id="password" name="_password"
+                       autocomplete="current-password" required
+                       class="h-10 w-full rounded-lg border border-line px-[13px] text-[13.5px] text-ink outline-none transition focus:border-brand focus:ring-[3px] focus:ring-brand/10">
+            </div>
+
+            {% if error %}
+                <p role="alert" class="rounded-lg border border-danger-border bg-danger-surface px-[13px] py-2.5 text-[12.5px] text-danger-strong">
+                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                </p>
+            {% endif %}
+
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+            <button type="submit" class="h-[42px] rounded-lg bg-brand-solid text-sm font-semibold text-white transition hover:bg-brand-solid-hover">
+                Sign in
+            </button>
+        </form>
+    </div>
+{% endblock %}
