@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PHPStan Doctrine extension ([#4](https://github.com/23vbq/vnc-wall/pull/4))
 - User entity with username, email, roles, account status and creation date ([#5](https://github.com/23vbq/vnc-wall/pull/5))
 - `app:user:create` console command for creating users ([#5](https://github.com/23vbq/vnc-wall/pull/5))
+- AssetMapper and Tailwind CSS, rebuilt on change in the dev container and built and minified in the production image
 
 ### Changed
 

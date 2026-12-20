@@ -28,7 +28,9 @@ COPY --chown=www-data:www-data . /var/www/html/
 COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
 
 RUN if [ "$BUILD_ENV" != "dev" ] && [ -f composer.json ]; then \
-        su www-data -s /bin/sh -c "composer install --no-interaction --no-scripts --optimize-autoloader --no-dev"; \
+        su www-data -s /bin/sh -c "composer install --no-interaction --no-scripts --optimize-autoloader --no-dev" && \
+        su www-data -s /bin/sh -c "APP_ENV=prod php bin/console tailwind:build --minify" && \
+        su www-data -s /bin/sh -c "APP_ENV=prod php bin/console asset-map:compile"; \
     fi
 
 COPY docker/entrypoint.sh /entrypoint.sh
