@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Functional\Identity;
 
 use App\Tests\Factory\UserFactory;
+use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
@@ -15,6 +16,9 @@ final class LoginTest extends WebTestCase
     protected function setUp(): void
     {
         $this->client = self::createClient();
+        $rateLimiterCache = self::getContainer()->get('cache.rate_limiter');
+        self::assertInstanceOf(CacheItemPoolInterface::class, $rateLimiterCache);
+        $rateLimiterCache->clear();
     }
 
     public function testUserSignsInWithValidCredentials(): void
