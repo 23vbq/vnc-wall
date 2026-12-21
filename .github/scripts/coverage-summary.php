@@ -42,7 +42,7 @@ foreach ($xml->packages->package as $package) {
         'valid' => count($hits),
     ];
 }
-ksort($files);
+uksort($files, static fn (string $a, string $b): int => [percent($files[$b]['covered'], $files[$b]['valid']), $a] <=> [percent($files[$a]['covered'], $files[$a]['valid']), $b]);
 
 $covered = (int) $xml['lines-covered'];
 $valid = (int) $xml['lines-valid'];
