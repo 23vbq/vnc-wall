@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+    --color-panel: #FFFFFF;
+
+    --color-brand: #6D28D9;
+    --color-brand-solid: #6D28D9;
+    --color-brand-solid-hover: #5B21B6;
+    --color-brand-hover: #5B21B6;
+    --color-ink: #1C1A26;
+    --color-label: #635F75;
+    --color-muted: #8E8AA0;
+    --color-line: #E5E3EC;
+    --color-line-soft: #EFEEF3;
+    --color-label-soft: #A09CB0;
+    --color-surface: #F8F7FB;
+    --color-surface-hover: #F3F1F8;
+    --color-brand-surface: #F5F3FF;
+    --color-brand-muted: #E4DFF3;
+    --color-brand-border: #DDD6FE;
+    --color-brand-strong: #4C1D95;
+    --color-brand-text: #5B3FA0;
+    --color-faint: #CDCAD8;
+    --color-on-ink: #FFFFFF;
+    --color-backdrop: rgb(24 20 38 / .38);
+    --color-backdrop-soft: rgb(24 20 38 / .18);
+
+    --color-danger: #B42323;
+    --color-danger-solid: #B42323;
+    --color-danger-solid-hover: #9C1E1E;
+    --color-danger-surface: #FBF1F0;
+    --color-danger-border: #F0D4D2;
+    --color-danger-strong: #7A1710;
+    --color-danger-text: #9A3A31;
+
+    --color-warning: #B45309;
+    --color-warning-solid: #B45309;
+    --color-warning-solid-hover: #96450A;
+    --color-warning-surface: #FDF4EA;
+    --color-warning-border: #EFD5A8;
+    --color-warning-strong: #7C3D06;
+    --color-warning-text: #95560F;
+
+    --color-success: #15803D;
+    --color-success-solid: #15803D;
+    --color-success-surface: #EDF7F0;
+    --color-success-border: #BBE0C8;
+    --color-success-strong: #14532D;
+    --color-success-text: #2F6B45;
+
+    --gradient-app: linear-gradient(160deg, var(--color-surface) 0%, #F2F0F8 45%, #E8E3F5 100%);
+
+    --shadow-card: 0 8px 30px rgba(24, 20, 38, .08);
+    --shadow-panel: 0 1px 3px rgba(24, 20, 38, .05);
+}
+
+@layer base {
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+}

@@ -6,12 +6,16 @@ includes:
 
 parameters:
     level: 6
+    doctrine:
+        objectManagerLoader: tests/object-manager.php
     paths:
         - bin/
         - config/
         - public/
         - src/
         - tests/
+    excludePaths:
+        - config/reference.php
     ignoreErrors:
         -
             identifier: function.alreadyNarrowedType

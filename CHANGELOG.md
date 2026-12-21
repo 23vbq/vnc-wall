@@ -18,6 +18,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PostgreSQL 18 database service in Docker Compose ([#4](https://github.com/23vbq/vnc-wall/pull/4))
 - Doctrine ORM with Doctrine Migrations ([#4](https://github.com/23vbq/vnc-wall/pull/4))
 - PHPStan Doctrine extension ([#4](https://github.com/23vbq/vnc-wall/pull/4))
+- User entity with username, email, roles, account status and creation date ([#5](https://github.com/23vbq/vnc-wall/pull/5))
+- `app:user:create` console command for creating users ([#5](https://github.com/23vbq/vnc-wall/pull/5))
+- AssetMapper and Tailwind CSS, rebuilt on change in the dev container and built and minified in the production image ([#5](https://github.com/23vbq/vnc-wall/pull/5))
+- Login page with username and password, protected by CSRF ([#5](https://github.com/23vbq/vnc-wall/pull/5))
+- Whole application requires signing in, except the login page ([#5](https://github.com/23vbq/vnc-wall/pull/5))
+- Disabled accounts cannot sign in and are signed out on their next request; the error does not reveal the account status ([#5](https://github.com/23vbq/vnc-wall/pull/5))
+- Dashboard page with sign out, which requires a POST request with a CSRF token ([#5](https://github.com/23vbq/vnc-wall/pull/5))
+- Login throttling: 5 failed attempts per username and IP address per minute ([#5](https://github.com/23vbq/vnc-wall/pull/5))
 
 ### Changed
 
