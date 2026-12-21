@@ -29,7 +29,7 @@ final readonly class CreateUserData
         #[\SensitiveParameter]
         public string $plainPassword,
         #[Assert\Count(min: 1)]
-        public array $roles = [Role::Admin],
+        public array $roles = [Role::User],
         public bool $enabled = true,
     ) {
     }

@@ -1,0 +1,16 @@
+when@dev:
+    zenstruck_foundry: &foundry
+        persistence:
+            flush_once: true
+        orm:
+            reset:
+                mode: migrate
+
+when@test:
+    zenstruck_foundry: *foundry
+
+    services:
+        App\Tests\Factory\:
+            resource: '%kernel.project_dir%/tests/Factory/'
+            autowire: true
+            autoconfigure: true
