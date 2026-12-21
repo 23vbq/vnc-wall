@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Functional\Identity;
 
+use App\Identity\Entity\User;
 use App\Tests\Factory\UserFactory;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -32,16 +33,19 @@ final class DisabledUserLogoutTest extends WebTestCase
 
     public function testUserStaysSignedOutAfterBeingEnabledAgain(): void
     {
+        $entityManager = self::getContainer()->get(EntityManagerInterface::class);
         $user = UserFactory::createOne();
         $this->client->loginUser($user);
         $user->setEnabled(false);
-        self::getContainer()->get(EntityManagerInterface::class)->flush();
+        $entityManager->flush();
         $this->client->request('GET', '/');
         $user->setEnabled(true);
-        self::getContainer()->get(EntityManagerInterface::class)->flush();
+        $entityManager->flush();
 
         $this->client->request('GET', '/');
 
         self::assertResponseRedirects('/login');
+        $entityManager->clear();
+        self::assertTrue($entityManager->find(User::class, $user->getId())?->isEnabled());
     }
 }
