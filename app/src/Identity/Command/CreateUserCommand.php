@@ -33,7 +33,7 @@ final readonly class CreateUserCommand
         #[Argument(description: 'Email address')]
         string $email,
         #[Option(description: 'Role to grant, repeatable', suggestedValues: [self::class, 'roleValues'])]
-        array $role = [Role::Admin->value],
+        array $role = [Role::User->value],
         #[Option(description: 'Create the account disabled')]
         bool $disabled = false,
     ): int {

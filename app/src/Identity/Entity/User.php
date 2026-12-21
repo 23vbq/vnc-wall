@@ -33,7 +33,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      * @var list<Role>
      */
     #[ORM\Column(type: Types::SIMPLE_ARRAY, enumType: Role::class)]
-    private array $roles = [Role::Admin];
+    private array $roles = [Role::User];
 
     #[ORM\Column]
     private string $password;

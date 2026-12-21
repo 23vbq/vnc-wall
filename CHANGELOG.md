@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Disabled accounts cannot sign in and are signed out on their next request; the error does not reveal the account status ([#5](https://github.com/23vbq/vnc-wall/pull/5))
 - Dashboard page with sign out, which requires a POST request with a CSRF token ([#5](https://github.com/23vbq/vnc-wall/pull/5))
 - Login throttling: 5 failed attempts per username and IP address per minute ([#5](https://github.com/23vbq/vnc-wall/pull/5))
+- `ROLE_USER` role, granted to new users by default instead of `ROLE_ADMIN`; `app:user:create` needs `--role=ROLE_ADMIN` to create an administrator
 - Database test setup with Foundry and DAMA Doctrine Test Bundle; the test database is built from migrations, and CI runs PHPUnit against PostgreSQL 18
 
 ### Changed
