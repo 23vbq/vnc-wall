@@ -79,13 +79,13 @@ jobs:
       database:
         image: postgres:18-alpine
         env:
-          POSTGRES_DB: app
+          POSTGRES_DB: app_test
           POSTGRES_USER: app
           POSTGRES_PASSWORD: app
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -d app -U app"
+          --health-cmd "pg_isready -d app_test -U app"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
@@ -107,6 +107,9 @@ jobs:
         with:
           working-directory: app
           composer-options: "--no-scripts"
+
+      - name: Build Tailwind CSS
+        run: php bin/console tailwind:build
 
       - name: Run PHPUnit
         run: vendor/bin/phpunit --coverage-cobertura=coverage.xml --coverage-text
