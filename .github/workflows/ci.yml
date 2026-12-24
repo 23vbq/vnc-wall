@@ -108,6 +108,9 @@ jobs:
           working-directory: app
           composer-options: "--no-scripts"
 
+      - name: Install importmap packages
+        run: php bin/console importmap:install
+
       - name: Build Tailwind CSS
         run: php bin/console tailwind:build
 
