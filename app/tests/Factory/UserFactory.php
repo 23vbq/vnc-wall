@@ -9,6 +9,8 @@ use App\Identity\Enum\Role;
 use Symfony\Component\PasswordHasher\Hasher\PasswordHasherFactoryInterface;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
+use function Zenstruck\Foundry\force;
+
 /**
  * @extends PersistentObjectFactory<User>
  */
@@ -35,6 +37,11 @@ final class UserFactory extends PersistentObjectFactory
     public function withRoles(Role ...$roles): static
     {
         return $this->with(['roles' => $roles]);
+    }
+
+    public function createdAt(\DateTimeImmutable $createdAt): static
+    {
+        return $this->with(['createdAt' => force($createdAt)]);
     }
 
     protected function defaults(): array
