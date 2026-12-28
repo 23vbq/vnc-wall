@@ -28,8 +28,7 @@ final class UserData
     /**
      * @var list<Role>
      */
-    #[Assert\Count(min: 1, minMessage: 'Select at least one role.')]
-    public array $roles = [Role::User];
+    public array $roles = [];
 
     public bool $enabled = true;
 
@@ -39,7 +38,7 @@ final class UserData
         $data->id = $user->getId();
         $data->username = $user->getUsername();
         $data->email = $user->getEmail();
-        $data->roles = array_map(Role::from(...), array_values($user->getRoles()));
+        $data->roles = array_map(Role::from(...), array_values(array_diff($user->getRoles(), [Role::User->value])));
         $data->enabled = $user->isEnabled();
 
         return $data;

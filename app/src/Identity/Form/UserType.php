@@ -65,15 +65,15 @@ final class UserType extends AbstractType
     }
 
     /**
-     * @return array<int, Role>
+     * @return list<Role>
      */
     private function grantableRoles(): array
     {
         if ($this->security->isGranted(Role::Admin->value)) {
-            return Role::cases();
+            return [Role::IdentityManager, Role::Admin];
         }
 
-        return array_filter(Role::cases(), static fn (Role $role): bool => Role::Admin !== $role);
+        return [Role::IdentityManager];
     }
 
     private function isCurrentUser(UserData $data): bool

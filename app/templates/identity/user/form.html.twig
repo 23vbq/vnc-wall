@@ -7,7 +7,7 @@
 
             {% set locked = form.roles.vars.disabled %}
             <fieldset class="flex flex-col gap-2">
-                <legend class="mb-2 text-[12px] font-semibold text-label">Roles</legend>
+                <legend class="mb-2 text-[12px] font-semibold text-label">Additional roles</legend>
                 <div class="flex flex-wrap gap-2">
                     {% for role in form.roles %}
                         <label class="inline-flex items-center rounded-full border border-line bg-panel px-3 py-[5px] text-[12px] font-medium text-label transition-colors has-[:checked]:border-brand has-[:checked]:bg-brand-surface has-[:checked]:font-semibold has-[:checked]:text-brand has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/30 {{ locked ? 'cursor-not-allowed opacity-60' : 'cursor-pointer' }}">
@@ -16,6 +16,7 @@
                         </label>
                     {% endfor %}
                 </div>
+                <p class="text-[11.5px] text-muted">Without additional roles the account is a regular user.</p>
                 {{ form_errors(form.roles) }}
             </fieldset>
 

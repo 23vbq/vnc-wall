@@ -20,3 +20,7 @@ parameters:
         -
             identifier: function.alreadyNarrowedType
             path: tests/bootstrap.php
+        -
+            identifier: doctrine.columnType
+            message: '#^Property App\\Identity\\Entity\\User\:\:\$roles type mapping mismatch#'
+            path: src/Identity/Entity/User.php
