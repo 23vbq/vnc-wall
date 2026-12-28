@@ -50,7 +50,7 @@ final class UserFactoryTest extends KernelTestCase
 
         $user = $factory->create();
 
-        self::assertSame([Role::Admin->value], $user->getRoles());
+        self::assertSame([Role::User->value, Role::Admin->value], $user->getRoles());
     }
 
     private function passwordHasher(): PasswordHasherInterface

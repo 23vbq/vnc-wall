@@ -37,7 +37,7 @@ final class UserServiceTest extends KernelTestCase
         $stored = $this->findStoredUser('jan');
         self::assertInstanceOf(User::class, $stored);
         self::assertSame('jan@example.com', $stored->getEmail());
-        self::assertSame([Role::Admin->value], $stored->getRoles());
+        self::assertSame([Role::User->value, Role::Admin->value], $stored->getRoles());
         self::assertFalse($stored->isEnabled());
         self::assertTrue($this->passwordHasher()->verify($stored->getPassword(), 'password123'));
     }
@@ -48,7 +48,7 @@ final class UserServiceTest extends KernelTestCase
         $data = UserData::fromUser($user);
         $data->username = 'anna';
         $data->email = 'anna@example.com';
-        $data->roles = [Role::User, Role::IdentityManager];
+        $data->roles = [Role::IdentityManager];
 
         $this->userService->update($user, $data);
 
@@ -57,6 +57,17 @@ final class UserServiceTest extends KernelTestCase
         self::assertInstanceOf(User::class, $stored);
         self::assertSame('anna@example.com', $stored->getEmail());
         self::assertSame([Role::User->value, Role::IdentityManager->value], $stored->getRoles());
+    }
+
+    public function testRemovesAdditionalRoles(): void
+    {
+        $user = UserFactory::new()->withRoles(Role::Admin)->create(['username' => 'jan']);
+        $data = UserData::fromUser($user);
+        $data->roles = [];
+
+        $this->userService->update($user, $data);
+
+        self::assertSame([Role::User->value], $this->findStoredUser('jan')?->getRoles());
     }
 
     public function testEnablesUser(): void

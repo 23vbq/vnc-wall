@@ -21,14 +21,14 @@ final class UserDataTest extends KernelTestCase
 
     public function testIsCreatedFromUser(): void
     {
-        $user = UserFactory::new()->disabled()->withRoles(Role::User, Role::Admin)->create();
+        $user = UserFactory::new()->disabled()->withRoles(Role::Admin)->create();
 
         $data = UserData::fromUser($user);
 
         self::assertSame($user->getId(), $data->id);
         self::assertSame($user->getUsername(), $data->username);
         self::assertSame($user->getEmail(), $data->email);
-        self::assertSame([Role::User, Role::Admin], $data->roles);
+        self::assertSame([Role::Admin], $data->roles);
         self::assertFalse($data->enabled);
     }
 
@@ -104,18 +104,6 @@ final class UserDataTest extends KernelTestCase
 
         self::assertCount(1, $violations);
         self::assertSame('email', $violations->get(0)->getPropertyPath());
-    }
-
-    public function testEmptyRolesAreRejected(): void
-    {
-        $data = $this->createUserData(username: 'jan', email: 'jan@example.com');
-        $data->roles = [];
-
-        $violations = $this->validator->validate($data);
-
-        self::assertCount(1, $violations);
-        self::assertSame('roles', $violations->get(0)->getPropertyPath());
-        self::assertSame('Select at least one role.', $violations->get(0)->getMessage());
     }
 
     private function createUserData(string $username, string $email): UserData

@@ -33,13 +33,13 @@ final class UserTest extends TestCase
         self::assertSame($username, $identifier);
     }
 
-    public function testRolesAreReturnedAsRoleValues(): void
+    public function testUserRoleIsAlwaysIncluded(): void
     {
         $user = new User('jan', 'jan@example.com', 'hash');
 
-        $user->setRoles([Role::Admin, Role::User]);
+        $user->setRoles([Role::Admin]);
 
-        self::assertSame(['ROLE_ADMIN', 'ROLE_USER'], $user->getRoles());
+        self::assertSame(['ROLE_USER', 'ROLE_ADMIN'], $user->getRoles());
     }
 
     public function testDuplicateRolesAreRemoved(): void
@@ -48,7 +48,7 @@ final class UserTest extends TestCase
 
         $user->setRoles([Role::Admin, Role::User, Role::Admin]);
 
-        self::assertSame([Role::Admin->value, Role::User->value], $user->getRoles());
+        self::assertSame([Role::User->value, Role::Admin->value], $user->getRoles());
     }
 
     public function testSerializedUserDoesNotContainPasswordHash(): void

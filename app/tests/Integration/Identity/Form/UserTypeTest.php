@@ -26,13 +26,13 @@ final class UserTypeTest extends KernelTestCase
         $form->submit([
             'username' => 'jan',
             'email' => 'jan@example.com',
-            'roles' => [Role::User->value, Role::Admin->value],
+            'roles' => [Role::IdentityManager->value, Role::Admin->value],
         ]);
 
         self::assertTrue($form->isValid());
         self::assertSame('jan', $data->username);
         self::assertSame('jan@example.com', $data->email);
-        self::assertSame([Role::User, Role::Admin], $data->roles);
+        self::assertSame([Role::IdentityManager, Role::Admin], $data->roles);
         self::assertFalse($data->enabled);
     }
 
@@ -44,12 +44,24 @@ final class UserTypeTest extends KernelTestCase
         $form->submit([
             'username' => 'jan',
             'email' => 'jan@example.com',
-            'roles' => [Role::User->value, Role::Admin->value],
+            'roles' => [Role::IdentityManager->value, Role::Admin->value],
         ]);
 
         self::assertFalse($form->isValid());
         self::assertCount(1, $form->get('roles')->getErrors());
         self::assertNotContains(Role::Admin, $form->get('roles')->getConfig()->getOption('choices'));
+    }
+
+    public function testAdditionalRolesAreOptional(): void
+    {
+        $this->signIn(UserFactory::new()->withRoles(Role::Admin)->create());
+        $data = new UserData();
+        $form = $this->createForm($data);
+
+        $form->submit(['username' => 'jan', 'email' => 'jan@example.com']);
+
+        self::assertTrue($form->isValid());
+        self::assertSame([], $data->roles);
     }
 
     public function testBlankFieldsAreRejected(): void
@@ -62,7 +74,6 @@ final class UserTypeTest extends KernelTestCase
         self::assertFalse($form->isValid());
         self::assertCount(1, $form->get('username')->getErrors());
         self::assertCount(1, $form->get('email')->getErrors());
-        self::assertCount(1, $form->get('roles')->getErrors());
     }
 
     public function testStatusIsNotEditableForExistingUser(): void
@@ -87,7 +98,7 @@ final class UserTypeTest extends KernelTestCase
         $form->submit([
             'username' => 'changed',
             'email' => 'changed@example.com',
-            'roles' => [Role::User->value],
+            'roles' => [Role::IdentityManager->value],
         ]);
 
         self::assertTrue($form->isValid());
