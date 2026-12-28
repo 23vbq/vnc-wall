@@ -82,6 +82,17 @@ final class CreateUserCommandTest extends KernelTestCase
         self::assertSame(0, $this->userRepository->count());
     }
 
+    public function testRejectsTooShortPassword(): void
+    {
+        $this->commandTester->setInputs(['short', 'short']);
+
+        $exitCode = $this->commandTester->execute(['username' => 'jan', 'email' => 'jan@example.com']);
+
+        self::assertSame(Command::INVALID, $exitCode);
+        self::assertStringContainsString('password: This value is too short.', $this->commandTester->getDisplay());
+        self::assertSame(0, $this->userRepository->count());
+    }
+
     public function testRejectsInvalidData(): void
     {
         $this->commandTester->setInputs(['password123', 'password123']);

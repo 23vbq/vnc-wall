@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration\Identity\Service;
 
-use App\Identity\Dto\CreateUserData;
+use App\Identity\Dto\UserData;
 use App\Identity\Entity\User;
 use App\Identity\Enum\Role;
 use App\Identity\Repository\UserRepository;
@@ -26,9 +26,13 @@ final class UserServiceTest extends KernelTestCase
 
     public function testCreatesUserFromData(): void
     {
-        $data = new CreateUserData('jan', 'jan@example.com', 'password123', [Role::Admin], false);
+        $data = new UserData();
+        $data->username = 'jan';
+        $data->email = 'jan@example.com';
+        $data->roles = [Role::Admin];
+        $data->enabled = false;
 
-        $this->userService->create($data);
+        $this->userService->create($data, 'password123');
 
         $stored = $this->findStoredUser('jan');
         self::assertInstanceOf(User::class, $stored);
@@ -36,6 +40,50 @@ final class UserServiceTest extends KernelTestCase
         self::assertSame([Role::Admin->value], $stored->getRoles());
         self::assertFalse($stored->isEnabled());
         self::assertTrue($this->passwordHasher()->verify($stored->getPassword(), 'password123'));
+    }
+
+    public function testUpdatesUserFromData(): void
+    {
+        $user = UserFactory::createOne(['username' => 'jan', 'email' => 'jan@example.com']);
+        $data = UserData::fromUser($user);
+        $data->username = 'anna';
+        $data->email = 'anna@example.com';
+        $data->roles = [Role::User, Role::IdentityManager];
+
+        $this->userService->update($user, $data);
+
+        self::assertNull($this->findStoredUser('jan'));
+        $stored = $this->findStoredUser('anna');
+        self::assertInstanceOf(User::class, $stored);
+        self::assertSame('anna@example.com', $stored->getEmail());
+        self::assertSame([Role::User->value, Role::IdentityManager->value], $stored->getRoles());
+    }
+
+    public function testEnablesUser(): void
+    {
+        $user = UserFactory::new()->disabled()->create(['username' => 'jan']);
+
+        $this->userService->enable($user);
+
+        self::assertTrue($this->findStoredUser('jan')?->isEnabled());
+    }
+
+    public function testDisablesUser(): void
+    {
+        $user = UserFactory::createOne(['username' => 'jan']);
+
+        $this->userService->disable($user);
+
+        self::assertFalse($this->findStoredUser('jan')?->isEnabled());
+    }
+
+    public function testDeletesUser(): void
+    {
+        $user = UserFactory::createOne(['username' => 'jan']);
+
+        $this->userService->delete($user);
+
+        self::assertNull($this->findStoredUser('jan'));
     }
 
     public function testChangesPassword(): void
