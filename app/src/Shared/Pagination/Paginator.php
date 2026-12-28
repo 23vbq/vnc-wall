@@ -12,9 +12,17 @@ final readonly class Paginator
 {
     /**
      * @return WindowPage<mixed>
+     *
+     * @throws PageOutOfRangeException
      */
     public function paginate(QueryBuilder $query, PageRequest $pageRequest): WindowPage
     {
-        return new OffsetPaginator()->paginate($query, $pageRequest->toWindow());
+        $page = new OffsetPaginator()->paginate($query, $pageRequest->toWindow());
+
+        if ($page->getPageNumber() > $page->getPageCount()) {
+            throw new PageOutOfRangeException($page->getPageCount());
+        }
+
+        return $page;
     }
 }
