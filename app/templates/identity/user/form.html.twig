@@ -1,0 +1,43 @@
+<turbo-frame id="{{ frame }}">
+    {{ form_start(form, {attr: {class: 'flex min-h-0 flex-1 flex-col'}}) }}
+        <div class="flex flex-1 flex-col gap-4 overflow-y-auto px-5 py-4">
+            {{ form_errors(form) }}
+            {{ form_row(form.username) }}
+            {{ form_row(form.email) }}
+
+            {% set locked = form.roles.vars.disabled %}
+            <fieldset class="flex flex-col gap-2">
+                <legend class="mb-2 text-[12px] font-semibold text-label">Roles</legend>
+                <div class="flex flex-wrap gap-2">
+                    {% for role in form.roles %}
+                        <label class="inline-flex items-center gap-1.5 rounded-full border border-line bg-panel px-3 py-[5px] text-[12px] font-medium text-label transition-colors has-[:checked]:border-brand has-[:checked]:bg-brand-surface has-[:checked]:font-semibold has-[:checked]:text-brand has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/30 {{ locked ? 'cursor-not-allowed opacity-60' : 'cursor-pointer' }}">
+                            {{ form_widget(role, {attr: {class: 'peer sr-only'}}) }}
+                            {{ role.vars.label }}
+                            <span class="hidden w-[11px] peer-checked:block">{{ source('svg/check.svg') }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+                {{ form_errors(form.roles) }}
+            </fieldset>
+
+            {% if form.enabled is defined %}
+                <label class="flex cursor-pointer items-center gap-2.5 text-[12.5px] text-ink">
+                    {{ form_widget(form.enabled, {attr: {class: 'peer sr-only'}}) }}
+                    {{ include('layout/_checkbox_box.html.twig', {}, with_context: false) }}
+                    Enabled - the user can sign in immediately
+                </label>
+            {% endif %}
+
+            {% if locked %}
+                <p class="rounded-md border border-line-soft bg-surface px-3 py-2.5 text-[11.5px] text-muted">Username and roles are locked on your own account.</p>
+            {% endif %}
+        </div>
+
+        <div class="flex shrink-0 justify-end gap-2.5 border-t border-line px-5 py-4">
+            <button type="button" data-action="23vbq--top-layer-bundle--dialog#close"
+                    class="flex h-9 items-center rounded-[7px] border border-line px-4 text-[13px] font-semibold text-label transition-colors hover:border-muted">Cancel</button>
+            <button type="submit"
+                    class="flex h-9 items-center rounded-[7px] bg-brand-solid px-4 text-[13px] font-semibold text-white transition-colors hover:bg-brand-solid-hover">{{ submitLabel }}</button>
+        </div>
+    {{ form_end(form) }}
+</turbo-frame>

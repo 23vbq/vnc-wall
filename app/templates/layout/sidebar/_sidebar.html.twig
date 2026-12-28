@@ -8,6 +8,9 @@
         {id: 'overview', label: 'Overview', items: [
             {icon: 'dashboard', label: 'Dashboard', routes: ['app_dashboard']},
         ]},
+        {id: 'administration', label: 'Administration', items: [
+            {icon: 'users', label: 'Users', routes: ['app_user_index', 'app_user_show'], permission: constant('App\\Identity\\Security\\UserVoter::LIST')},
+        ]},
     ] %}
 
     <nav aria-label="Main" class="flex flex-1 flex-col gap-3.5 overflow-y-auto text-[13px] font-medium">

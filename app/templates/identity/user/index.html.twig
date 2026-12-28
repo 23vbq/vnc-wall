@@ -1,0 +1,65 @@
+{% extends 'layout/app.html.twig' %}
+
+{% block title %}Users{% endblock %}
+
+{% block topbar %}
+    <div class="flex h-[58px] shrink-0 items-center gap-3.5 border-b border-line bg-panel px-[26px]">
+        {{ include('layout/_breadcrumb.html.twig', {items: [{label: 'Users'}]}, with_context: false) }}
+        <span class="rounded-[5px] bg-surface-hover px-2 py-0.5 font-mono text-xs text-muted">{{ page.totalCount }}</span>
+
+        {% if is_granted(constant('App\\Identity\\Security\\UserVoter::CREATE')) %}
+            <button type="button"
+                    data-action="23vbq--top-layer-bundle--dialog#open"
+                    data-23vbq--top-layer-bundle--dialog-id-param="modal-user-new"
+                    data-23vbq--top-layer-bundle--dialog-src-param="{{ path('app_user_new') }}"
+                    class="ml-auto flex h-[34px] items-center rounded-[7px] bg-brand-solid px-3.5 text-[13px] font-semibold text-white transition-colors hover:bg-brand-solid-hover">+ Add user</button>
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block content %}
+    <div class="min-w-[860px] shrink-0 overflow-hidden rounded-[10px] border border-line bg-panel">
+        <table class="w-full table-fixed text-left text-[13px]">
+            <colgroup>
+                <col class="w-[200px]">
+                <col>
+                <col class="w-[260px]">
+                <col class="w-[100px]">
+                <col class="w-[110px]">
+                <col class="w-[80px]">
+            </colgroup>
+
+            <thead>
+                <tr class="border-b border-line bg-surface text-[10.5px] font-semibold uppercase tracking-[.06em] text-muted">
+                    <th scope="col" class="py-[9px] pl-4 pr-2.5">Username</th>
+                    <th scope="col" class="py-[9px] pr-2.5">Email</th>
+                    <th scope="col" class="py-[9px] pr-2.5">Roles</th>
+                    <th scope="col" class="py-[9px] pr-2.5">Status</th>
+                    <th scope="col" class="py-[9px] pr-2.5">Created</th>
+                    <th scope="col" class="py-[9px] pr-4 text-right">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for user in page %}
+                    <tr class="h-12 border-b border-line-soft text-ink transition-colors last:border-b-0 hover:bg-surface-hover">
+                        <td class="truncate pl-4 pr-2.5 font-medium"><a href="{{ path('app_user_show', {id: user.id}) }}" data-turbo-frame="page" class="text-brand underline transition-colors hover:text-brand-hover">{{ user.username }}</a></td>
+                        <td class="truncate pr-2.5">{{ user.email }}</td>
+                        <td class="py-1.5 pr-2.5">{{ include('identity/user/_roles.html.twig', {user: user}, with_context: false) }}</td>
+                        <td class="pr-2.5">{{ include('identity/user/_status.html.twig', {user: user}, with_context: false) }}</td>
+                        <td class="pr-2.5 font-mono text-xs text-muted">{{ user.createdAt|date('d M Y') }}</td>
+                        <td class="pr-4">{{ include('identity/user/_actions.html.twig', {user: user, referer: referer, variant: 'menu'}, with_context: false) }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {{ include('_pagination.html.twig', {page: page}, with_context: false) }}
+    </div>
+{% endblock %}
+
+{% block modals %}
+    <twig:TopLayer:Modal id="modal-user-new" frame="user-new" title="Add user" width="min(94vw, 460px)" frameClass="text-[13px] text-muted" />
+
+    {{ include('identity/user/_modals.html.twig', {}, with_context: false) }}
+{% endblock %}

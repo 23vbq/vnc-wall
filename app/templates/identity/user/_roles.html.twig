@@ -1,0 +1,5 @@
+<div class="flex flex-wrap gap-1.5">
+    {% for role in enum_cases('App\\Identity\\Enum\\Role')|filter(role => role.value in user.roles) %}
+        <span class="rounded-full bg-line-soft px-2 py-0.5 text-[11px] font-semibold text-label">{{ role.label }}</span>
+    {% endfor %}
+</div>
