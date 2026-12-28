@@ -10,10 +10,9 @@
                 <legend class="mb-2 text-[12px] font-semibold text-label">Roles</legend>
                 <div class="flex flex-wrap gap-2">
                     {% for role in form.roles %}
-                        <label class="inline-flex items-center gap-1.5 rounded-full border border-line bg-panel px-3 py-[5px] text-[12px] font-medium text-label transition-colors has-[:checked]:border-brand has-[:checked]:bg-brand-surface has-[:checked]:font-semibold has-[:checked]:text-brand has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/30 {{ locked ? 'cursor-not-allowed opacity-60' : 'cursor-pointer' }}">
-                            {{ form_widget(role, {attr: {class: 'peer sr-only'}}) }}
+                        <label class="inline-flex items-center rounded-full border border-line bg-panel px-3 py-[5px] text-[12px] font-medium text-label transition-colors has-[:checked]:border-brand has-[:checked]:bg-brand-surface has-[:checked]:font-semibold has-[:checked]:text-brand has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/30 {{ locked ? 'cursor-not-allowed opacity-60' : 'cursor-pointer' }}">
+                            {{ form_widget(role, {attr: {class: 'sr-only'}}) }}
                             {{ role.vars.label }}
-                            <span class="hidden w-[11px] peer-checked:block">{{ source('svg/check.svg') }}</span>
                         </label>
                     {% endfor %}
                 </div>
