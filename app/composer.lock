@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2637e51fdf197a75b89e5f94adba8d5b",
+    "content-hash": "c6784fe806c9bce29b0cfbe7ab86d1f9",
     "packages": [
         {
             "name": "23vbq/top-layer-bundle",
-            "version": "v0.2.1",
+            "version": "v0.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/23vbq/top-layer-bundle.git",
-                "reference": "67e51565813b90d8727afbb20023ad6d294f11cd"
+                "reference": "cd18ef291451d2c7ed524dd6fd21498a0f87ee02"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/23vbq/top-layer-bundle/zipball/67e51565813b90d8727afbb20023ad6d294f11cd",
-                "reference": "67e51565813b90d8727afbb20023ad6d294f11cd",
+                "url": "https://api.github.com/repos/23vbq/top-layer-bundle/zipball/cd18ef291451d2c7ed524dd6fd21498a0f87ee02",
+                "reference": "cd18ef291451d2c7ed524dd6fd21498a0f87ee02",
                 "shasum": ""
             },
             "require": {
@@ -74,10 +74,10 @@
             ],
             "support": {
                 "issues": "https://github.com/23vbq/top-layer-bundle/issues",
-                "source": "https://github.com/23vbq/top-layer-bundle/tree/v0.2.1"
+                "source": "https://github.com/23vbq/top-layer-bundle/tree/v0.2.2"
             },
-            "time": "2026-11-26T21:55:09+00:00",
-            "published-time": "2026-11-26T21:55:36+00:00"
+            "time": "2026-12-28T19:51:07+00:00",
+            "published-time": "2026-12-28T19:52:26+00:00"
         },
         {
             "name": "composer/semver",
