@@ -5,7 +5,7 @@
 - Everything in English: code, identifiers, commit messages, docs, config files.
 - No comments in code. Exceptions: PHPStan annotations and PHPDoc, only where genuinely needed and confirmed with the user first.
 - Tests follow the given / when / then structure: three sections separated by blank lines, without `// given`, `// when`, `// then` comments.
-- Code lives in feature modules: `src/<Module>/{Entity,Repository,Controller,Command,Service,Dto,Enum,Security,EventListener}`. No DDD layers, no API Platform: REST endpoints are hand-written controllers.
+- Code lives in feature modules: `src/<Module>/{Entity,Repository,Controller,Command,Service,Dto,Form,Enum,Security,EventListener}`. Code used by more than one module, such as pagination, lives in `src/Shared`. No DDD layers, no API Platform: REST endpoints are hand-written controllers.
 - Generate migrations with `make:migration` and review the result; do not write them by hand. Never run them: the user runs migrations.
 - Work in steps, one commit each. Keep application changes and test changes in separate commits.
 - Never commit. At most, propose a commit message and leave committing to the user.

@@ -28,7 +28,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Login throttling: 5 failed attempts per username and IP address per minute ([#5](https://github.com/23vbq/vnc-wall/pull/5))
 - `ROLE_USER` role, granted to new users by default; administrators are created with `app:user:create --role=ROLE_ADMIN` ([#6](https://github.com/23vbq/vnc-wall/pull/6))
 - Database test setup with Foundry and DAMA Doctrine Test Bundle; the test database is built from migrations, and CI runs PHPUnit against PostgreSQL 18 ([#6](https://github.com/23vbq/vnc-wall/pull/6))
+- Application layout with a sidebar menu, an account menu and toast notifications ([#8](https://github.com/23vbq/vnc-wall/pull/8))
+- `ROLE_IDENTITY_MANAGER` role for managing users, included in `ROLE_ADMIN`; only administrators can change administrator accounts or grant `ROLE_ADMIN` ([#8](https://github.com/23vbq/vnc-wall/pull/8))
+- Users page with a paginated list and account details ([#8](https://github.com/23vbq/vnc-wall/pull/8))
+- Creating and editing users; the password of a new account is generated and shown once ([#8](https://github.com/23vbq/vnc-wall/pull/8))
+- Resetting a password to a generated one, enabling and disabling accounts, and permanently deleting them after typing the username; resetting, disabling and deleting are not available on your own account ([#8](https://github.com/23vbq/vnc-wall/pull/8))
 
 ### Changed
 
 - Minimum PHP version raised to 8.4 ([#2](https://github.com/23vbq/vnc-wall/pull/2))
+- Sign out moved from the dashboard to the account menu ([#8](https://github.com/23vbq/vnc-wall/pull/8))
