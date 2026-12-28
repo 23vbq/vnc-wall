@@ -9,10 +9,21 @@
     {%- if compound or 'checkbox' in block_prefixes or 'radio' in block_prefixes -%}
         {{- parent() -}}
     {%- else -%}
+        {%- set described_by = help is not empty ? [id ~ '_help'] : [] -%}
+        {%- for error in errors -%}
+            {%- set described_by = described_by|merge([id ~ '_error' ~ loop.index]) -%}
+        {%- endfor -%}
+        {%- set aria_attr = {} -%}
+        {%- if described_by is not empty -%}
+            {%- set aria_attr = aria_attr|merge({'aria-describedby': described_by|join(' ')}) -%}
+        {%- endif -%}
+        {%- if errors|length > 0 -%}
+            {%- set aria_attr = aria_attr|merge({'aria-invalid': 'true'}) -%}
+        {%- endif -%}
         <div class="flex flex-col gap-1.5">
             {{- form_label(form) -}}
             <div class="flex h-[38px] items-center rounded-[7px] border border-line bg-panel px-3 focus-within:border-brand has-[:disabled]:bg-surface">
-                {{- form_widget(form, {attr: attr|merge({
+                {{- form_widget(form, {attr: attr|merge(aria_attr)|merge({
                     class: ('min-w-0 flex-1 bg-transparent text-[13px] text-ink outline-none placeholder:text-muted disabled:cursor-not-allowed disabled:text-muted ' ~ attr.class|default(''))|trim,
                 })}) -}}
             </div>
@@ -27,7 +38,7 @@
         <label for="{{ id }}" class="text-[12px] font-semibold text-label">
             {{- label|default(name|humanize) -}}
             {%- if required %} <span class="text-danger">*</span>
-            {%- else %} <span class="font-normal text-muted">(optional)</span>
+            {%- elseif 'checkbox' not in block_prefixes and 'radio' not in block_prefixes %} <span class="font-normal text-muted">(optional)</span>
             {%- endif -%}
         </label>
     {%- endif -%}

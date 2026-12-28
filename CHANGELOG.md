@@ -38,4 +38,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Minimum PHP version raised to 8.4 ([#2](https://github.com/23vbq/vnc-wall/pull/2))
 - Every account has `ROLE_USER`; only additional roles are chosen and stored ([#8](https://github.com/23vbq/vnc-wall/pull/8))
+- Usernames cannot start or end with whitespace ([#8](https://github.com/23vbq/vnc-wall/pull/8))
 - Sign out moved from the dashboard to the account menu ([#8](https://github.com/23vbq/vnc-wall/pull/8))

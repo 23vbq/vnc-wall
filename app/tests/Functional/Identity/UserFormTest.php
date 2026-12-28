@@ -16,7 +16,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 final class UserFormTest extends WebTestCase
 {
-    private const array FRAME = ['HTTP_TURBO_FRAME' => 'user-new'];
+    private const array NEW_FRAME = ['HTTP_TURBO_FRAME' => 'user-new'];
+    private const array EDIT_FRAME = ['HTTP_TURBO_FRAME' => 'user-edit'];
 
     private KernelBrowser $client;
 
@@ -31,12 +32,12 @@ final class UserFormTest extends WebTestCase
     public function testCreatedUserSignsInWithGeneratedPassword(): void
     {
         $this->signInAs(Role::IdentityManager);
-        $this->client->request('GET', '/users/new', server: self::FRAME);
+        $this->client->request('GET', '/users/new', server: self::NEW_FRAME);
 
         $this->client->submitForm('Create user', [
             'user[username]' => 'jan',
             'user[email]' => 'jan@example.com',
-        ], serverParameters: self::FRAME);
+        ], serverParameters: self::NEW_FRAME);
 
         self::assertResponseIsSuccessful();
         $password = $this->client->getCrawler()->filter('code')->text();
@@ -50,15 +51,17 @@ final class UserFormTest extends WebTestCase
     {
         $this->signInAs(Role::IdentityManager);
         UserFactory::createOne(['username' => 'jan']);
-        $this->client->request('GET', '/users/new', server: self::FRAME);
+        $this->client->request('GET', '/users/new', server: self::NEW_FRAME);
 
         $this->client->submitForm('Create user', [
             'user[username]' => 'jan',
             'user[email]' => 'other@example.com',
-        ], serverParameters: self::FRAME);
+        ], serverParameters: self::NEW_FRAME);
 
         self::assertResponseStatusCodeSame(Response::HTTP_UNPROCESSABLE_ENTITY);
         self::assertSelectorTextContains('#user-new', 'This username is already taken.');
+        self::assertSelectorExists('#user_username[aria-invalid="true"][aria-describedby="user_username_error1"]');
+        self::assertSelectorNotExists('#user_email[aria-invalid]');
         self::assertSame(1, self::getContainer()->get(UserRepository::class)->count(['username' => 'jan']));
     }
 
@@ -70,7 +73,7 @@ final class UserFormTest extends WebTestCase
             'username' => 'jan',
             'email' => 'jan@example.com',
             'roles' => [Role::Admin->value],
-        ]], server: self::FRAME);
+        ]], server: self::NEW_FRAME);
 
         self::assertResponseStatusCodeSame(Response::HTTP_UNPROCESSABLE_ENTITY);
         self::assertNull($this->findStoredUser('jan'));
@@ -80,7 +83,7 @@ final class UserFormTest extends WebTestCase
     {
         $this->signInAs(Role::User);
 
-        $this->client->request('GET', '/users/new', server: self::FRAME);
+        $this->client->request('GET', '/users/new', server: self::NEW_FRAME);
 
         self::assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
     }
@@ -99,12 +102,12 @@ final class UserFormTest extends WebTestCase
         $this->signInAs(Role::IdentityManager);
         $user = UserFactory::createOne(['username' => 'jan']);
         $referer = http_build_query(['referer' => ['route' => 'app_user_index', 'params' => ['page' => '2']]]);
-        $this->client->request('GET', '/users/'.$user->getId().'/edit?'.$referer, server: self::FRAME);
+        $this->client->request('GET', '/users/'.$user->getId().'/edit?'.$referer, server: self::EDIT_FRAME);
 
         $this->client->submitForm('Save changes', [
             'user[username]' => 'anna',
             'user[email]' => 'anna@example.com',
-        ], serverParameters: self::FRAME);
+        ], serverParameters: self::EDIT_FRAME);
 
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('turbo-stream[action="close_dialog"][target="modal-user-edit"]');
@@ -134,12 +137,25 @@ final class UserFormTest extends WebTestCase
         self::assertResponseRedirects('/users');
     }
 
+    public function testSigningInFromExpiredModalOpensList(): void
+    {
+        UserFactory::new()->withRoles(Role::IdentityManager)->create(['username' => 'jan']);
+        $user = UserFactory::createOne();
+        $this->client->request('GET', '/users/'.$user->getId().'/edit', server: self::EDIT_FRAME);
+        $this->client->request('GET', '/login');
+        $this->client->submitForm('Sign in', ['_username' => 'jan', '_password' => UserFactory::DEFAULT_PASSWORD]);
+
+        $this->client->request('GET', (string) $this->client->getResponse()->headers->get('Location'), server: ['HTTP_TURBO_FRAME' => 'page']);
+
+        self::assertResponseRedirects('/users');
+    }
+
     public function testManagerCannotEditAdministrator(): void
     {
         $this->signInAs(Role::IdentityManager);
         $admin = UserFactory::new()->withRoles(Role::Admin)->create();
 
-        $this->client->request('GET', '/users/'.$admin->getId().'/edit', server: self::FRAME);
+        $this->client->request('GET', '/users/'.$admin->getId().'/edit', server: self::EDIT_FRAME);
 
         self::assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
     }

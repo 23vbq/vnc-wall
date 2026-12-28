@@ -18,6 +18,7 @@ final class UserData
 
     #[Assert\NotBlank]
     #[Assert\Length(max: 180)]
+    #[Assert\Regex(pattern: '/^\S(.*\S)?$/Du', message: 'The username cannot start or end with a space.')]
     public string $username = '';
 
     #[Assert\NotBlank]

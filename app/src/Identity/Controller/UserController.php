@@ -45,7 +45,7 @@ final class UserController extends AbstractController
     #[IsGranted(UserVoter::CREATE)]
     public function new(Request $request, UserService $userService, PasswordGenerator $passwordGenerator): Response
     {
-        if (!$this->isFrameRequest($request)) {
+        if (!$this->isFrameRequest($request, 'user-new')) {
             return $this->redirectToRoute('app_user_index');
         }
 
@@ -86,7 +86,7 @@ final class UserController extends AbstractController
     {
         $referer = $request->query->all('referer');
 
-        if (!$this->isFrameRequest($request)) {
+        if (!$this->isFrameRequest($request, 'user-edit')) {
             return $this->redirect($this->refererUrl($referer));
         }
 
@@ -121,7 +121,7 @@ final class UserController extends AbstractController
     {
         $referer = $request->query->all('referer');
 
-        if (!$this->isFrameRequest($request)) {
+        if (!$this->isFrameRequest($request, 'user-action')) {
             return $this->redirect($this->refererUrl($referer));
         }
 
@@ -149,7 +149,7 @@ final class UserController extends AbstractController
     {
         $referer = $request->query->all('referer');
 
-        if (!$this->isFrameRequest($request)) {
+        if (!$this->isFrameRequest($request, 'user-action')) {
             return $this->redirect($this->refererUrl($referer));
         }
 
@@ -174,7 +174,7 @@ final class UserController extends AbstractController
     {
         $referer = $request->query->all('referer');
 
-        if (!$this->isFrameRequest($request)) {
+        if (!$this->isFrameRequest($request, 'user-action')) {
             return $this->redirect($this->refererUrl($referer));
         }
 
@@ -199,7 +199,7 @@ final class UserController extends AbstractController
     {
         $referer = $request->query->all('referer');
 
-        if (!$this->isFrameRequest($request)) {
+        if (!$this->isFrameRequest($request, 'user-action')) {
             return $this->redirect($this->refererUrl($referer));
         }
 
@@ -228,9 +228,9 @@ final class UserController extends AbstractController
         return ['app_user_index', 'app_user_show'];
     }
 
-    private function isFrameRequest(Request $request): bool
+    private function isFrameRequest(Request $request, string $frame): bool
     {
-        return $request->headers->has('Turbo-Frame');
+        return $frame === $request->headers->get('Turbo-Frame');
     }
 
     private function renderActionSuccess(string $refreshFrame, string $refreshUrl): Response

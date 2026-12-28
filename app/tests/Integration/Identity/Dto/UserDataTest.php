@@ -86,6 +86,27 @@ final class UserDataTest extends KernelTestCase
         self::assertSame('username', $violations->get(0)->getPropertyPath());
     }
 
+    public function testUsernameWithSurroundingWhitespaceIsRejected(): void
+    {
+        $data = $this->createUserData(username: ' jan', email: 'jan@example.com');
+
+        $violations = $this->validator->validate($data);
+
+        self::assertCount(1, $violations);
+        self::assertSame('username', $violations->get(0)->getPropertyPath());
+        self::assertSame('The username cannot start or end with a space.', $violations->get(0)->getMessage());
+    }
+
+    public function testWhitespaceUsernameIsRejected(): void
+    {
+        $data = $this->createUserData(username: ' ', email: 'jan@example.com');
+
+        $violations = $this->validator->validate($data);
+
+        self::assertCount(1, $violations);
+        self::assertSame('username', $violations->get(0)->getPropertyPath());
+    }
+
     public function testTooLongUsernameIsRejected(): void
     {
         $data = $this->createUserData(username: str_repeat('a', 181), email: 'jan@example.com');

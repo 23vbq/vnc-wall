@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c6784fe806c9bce29b0cfbe7ab86d1f9",
+    "content-hash": "e3f45bec878904b2457d0824dbfcc0ba",
     "packages": [
         {
             "name": "23vbq/top-layer-bundle",
