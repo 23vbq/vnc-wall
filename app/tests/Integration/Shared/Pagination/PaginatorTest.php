@@ -6,6 +6,7 @@ namespace App\Tests\Integration\Shared\Pagination;
 
 use App\Identity\Entity\User;
 use App\Identity\Repository\UserRepository;
+use App\Shared\Pagination\PageOutOfRangeException;
 use App\Shared\Pagination\PageRequest;
 use App\Shared\Pagination\Paginator;
 use App\Tests\Factory\UserFactory;
@@ -36,11 +37,17 @@ final class PaginatorTest extends KernelTestCase
         self::assertSame(2, $firstPage->getPageCount());
     }
 
-    public function testPageAfterLastOneIsEmpty(): void
+    public function testPageAfterLastOneIsRejected(): void
     {
-        UserFactory::createOne();
+        UserFactory::createMany(3);
+        $this->expectExceptionObject(new PageOutOfRangeException(lastPage: 2));
 
-        $page = $this->paginator->paginate($this->usersByUsername(), new PageRequest(page: 5));
+        $this->paginator->paginate($this->usersByUsername(), new PageRequest(page: 3, perPage: 2));
+    }
+
+    public function testFirstPageOfEmptyResultIsAccepted(): void
+    {
+        $page = $this->paginator->paginate($this->usersByUsername(), new PageRequest());
 
         self::assertSame([], $page->getItems());
         self::assertSame(1, $page->getPageCount());
