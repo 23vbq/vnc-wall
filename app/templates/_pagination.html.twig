@@ -1,0 +1,38 @@
+{%- set route = app.request.attributes.get('_route') -%}
+{%- set parameters = app.request.query.all|merge(app.request.attributes.get('_route_params')) -%}
+{%- set step_class = 'flex items-center self-stretch rounded-md px-2.5' -%}
+{%- set link_class = 'text-label transition-colors hover:bg-surface-hover' -%}
+
+<div class="flex items-center border-t border-line px-4 py-2.5 text-[12.5px] text-muted">
+    {% if page.totalCount == 0 %}
+        <span>No results</span>
+    {% else %}
+        <span>Showing {{ page.window.firstResult + 1 }} - {{ page.window.firstResult + page|length }} of {{ page.totalCount }}</span>
+    {% endif %}
+
+    {% if page.pageCount > 1 %}
+        <nav aria-label="Pagination" class="ml-auto flex items-center gap-1 font-medium">
+            {% if page.hasPreviousPage %}
+                <a href="{{ path(route, parameters|merge({page: page.pageNumber - 1})) }}" rel="prev" data-turbo-action="advance" aria-label="Previous page" class="{{ step_class }} {{ link_class }}"><span class="w-3">{{ source('svg/chevron-left.svg') }}</span></a>
+            {% else %}
+                <span aria-hidden="true" class="{{ step_class }} text-faint"><span class="w-3">{{ source('svg/chevron-left.svg') }}</span></span>
+            {% endif %}
+
+            {% for number in page_numbers(page.pageNumber, page.pageCount) %}
+                {% if number is null %}
+                    <span aria-hidden="true" class="px-2.5 py-[5px]">…</span>
+                {% elseif number == page.pageNumber %}
+                    <span aria-current="page" class="rounded-md bg-brand-surface px-2.5 py-[5px] font-semibold text-brand">{{ number }}</span>
+                {% else %}
+                    <a href="{{ path(route, parameters|merge({page: number})) }}" data-turbo-action="advance" aria-label="Page {{ number }}" class="rounded-md px-2.5 py-[5px] {{ link_class }}">{{ number }}</a>
+                {% endif %}
+            {% endfor %}
+
+            {% if page.hasNextPage %}
+                <a href="{{ path(route, parameters|merge({page: page.pageNumber + 1})) }}" rel="next" data-turbo-action="advance" aria-label="Next page" class="{{ step_class }} {{ link_class }}"><span class="w-3">{{ source('svg/chevron-right.svg') }}</span></a>
+            {% else %}
+                <span aria-hidden="true" class="{{ step_class }} text-faint"><span class="w-3">{{ source('svg/chevron-right.svg') }}</span></span>
+            {% endif %}
+        </nav>
+    {% endif %}
+</div>

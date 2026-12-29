@@ -13,3 +13,4 @@ paths:
 - Values that must not exist use names that never will, e.g. `ROLE_NONEXISTENT`.
 - No data providers (they need PHPDoc): one test per case, with a helper taking named arguments.
 - Cache pools are reset between requests in tests; clear the `cache.rate_limiter` pool in `setUp()` instead of using an array adapter.
+- Requests to modal routes need the `HTTP_TURBO_FRAME` server parameter, also in `submitForm()`.

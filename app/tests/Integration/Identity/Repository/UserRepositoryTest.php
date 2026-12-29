@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration\Identity\Repository;
 
+use App\Identity\Entity\User;
 use App\Identity\Repository\UserRepository;
 use App\Tests\Factory\UserFactory;
 use Doctrine\ORM\EntityManagerInterface;
@@ -37,5 +38,37 @@ final class UserRepositoryTest extends KernelTestCase
         $this->expectException(UnsupportedUserException::class);
 
         $this->userRepository->upgradePassword($user, 'new-hash');
+    }
+
+    public function testListsNewestUsersFirst(): void
+    {
+        UserFactory::new()->createdAt(new \DateTimeImmutable('2026-02-01'))->create(['username' => 'middle']);
+        UserFactory::new()->createdAt(new \DateTimeImmutable('2026-01-01'))->create(['username' => 'oldest']);
+        UserFactory::new()->createdAt(new \DateTimeImmutable('2026-03-01'))->create(['username' => 'newest']);
+
+        $users = $this->userRepository->createListQueryBuilder()->getQuery()->getResult();
+
+        self::assertSame(['newest', 'middle', 'oldest'], $this->usernames($users));
+    }
+
+    public function testListsUsersCreatedAtTheSameTimeById(): void
+    {
+        $createdAt = new \DateTimeImmutable('2026-01-01');
+        UserFactory::new()->createdAt($createdAt)->create(['username' => 'first']);
+        UserFactory::new()->createdAt($createdAt)->create(['username' => 'second']);
+
+        $users = $this->userRepository->createListQueryBuilder()->getQuery()->getResult();
+
+        self::assertSame(['second', 'first'], $this->usernames($users));
+    }
+
+    /**
+     * @param array<User> $users
+     *
+     * @return list<string>
+     */
+    private function usernames(array $users): array
+    {
+        return array_values(array_map(static fn (User $user): string => $user->getUsername(), $users));
     }
 }

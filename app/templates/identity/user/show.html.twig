@@ -1,0 +1,44 @@
+{% extends 'layout/app.html.twig' %}
+
+{% block title %}{{ user.username }}{% endblock %}
+
+{% block topbar %}
+    <div class="flex h-[58px] shrink-0 items-center border-b border-line bg-panel px-[26px]">
+        {{ include('layout/_breadcrumb.html.twig', {items: [
+            {label: 'Users', url: path('app_user_index')},
+            {label: user.username},
+        ], heading: false}, with_context: false) }}
+    </div>
+{% endblock %}
+
+{% block content %}
+    <div class="flex flex-wrap items-center gap-4">
+        <div class="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-brand-muted text-[17px] font-semibold text-brand">{{ user.username|slice(0, 2)|upper }}</div>
+
+        <div class="flex min-w-0 flex-1 flex-col gap-1">
+            <h1 class="truncate text-[21px] font-semibold text-ink">{{ user.username }}</h1>
+            {{ include('identity/user/_status.html.twig', {user: user}, with_context: false) }}
+        </div>
+
+        {{ include('identity/user/_actions.html.twig', {user: user, referer: referer, variant: 'buttons'}, with_context: false) }}
+    </div>
+
+    <div class="grid items-start gap-[18px] lg:grid-cols-2">
+        {{ include('layout/_details_card.html.twig', {details: [
+            {label: 'Username', value: user.username},
+            {label: 'Email', value: user.email},
+            {label: 'Created', value: user.createdAt|date('d M Y, H:i'), mono: true},
+        ]}, with_context: false) }}
+
+        <section class="overflow-hidden rounded-[10px] border border-line bg-panel">
+            <div class="border-b border-line-soft px-4 py-3">
+                <h2 class="text-[10.5px] font-semibold uppercase tracking-[.08em] text-label-soft">Roles</h2>
+            </div>
+            <div class="px-4 py-3.5">{{ include('identity/user/_roles.html.twig', {user: user}, with_context: false) }}</div>
+        </section>
+    </div>
+{% endblock %}
+
+{% block modals %}
+    {{ include('identity/user/_modals.html.twig', {}, with_context: false) }}
+{% endblock %}

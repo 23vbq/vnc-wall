@@ -5,6 +5,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>VNC Wall{% if page_title %} - {{ page_title }}{% endif %}</title>
+        <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,{{ source('svg/logo.svg')|url_encode }}">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,6 +18,10 @@
         {% endblock %}
     </head>
     <body class="min-h-screen bg-[image:var(--gradient-app)] font-sans">
-        {% block body %}{% endblock %}
+        <turbo-frame id="page" data-turbo-action="advance">
+            {% block body %}{% endblock %}
+        </turbo-frame>
+
+        {{ include('@TopLayer/toasts_wrapper.html.twig', {}, with_context: false) }}
     </body>
 </html>

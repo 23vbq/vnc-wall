@@ -24,7 +24,7 @@ final class CreateUserCommandTest extends KernelTestCase
         $this->userRepository = self::getContainer()->get(UserRepository::class);
     }
 
-    public function testCreatesEnabledUserWithDefaultRole(): void
+    public function testCreatesEnabledUserWithoutAdditionalRoles(): void
     {
         $this->commandTester->setInputs(['password123', 'password123']);
 
@@ -52,7 +52,7 @@ final class CreateUserCommandTest extends KernelTestCase
         self::assertSame(Command::SUCCESS, $exitCode);
         $user = $this->userRepository->findOneBy(['username' => 'jan']);
         self::assertInstanceOf(User::class, $user);
-        self::assertSame([Role::Admin->value], $user->getRoles());
+        self::assertSame([Role::User->value, Role::Admin->value], $user->getRoles());
         self::assertFalse($user->isEnabled());
     }
 
@@ -79,6 +79,17 @@ final class CreateUserCommandTest extends KernelTestCase
 
         self::assertSame(Command::INVALID, $exitCode);
         self::assertStringContainsString('Passwords do not match.', $this->commandTester->getDisplay());
+        self::assertSame(0, $this->userRepository->count());
+    }
+
+    public function testRejectsTooShortPassword(): void
+    {
+        $this->commandTester->setInputs(['short', 'short']);
+
+        $exitCode = $this->commandTester->execute(['username' => 'jan', 'email' => 'jan@example.com']);
+
+        self::assertSame(Command::INVALID, $exitCode);
+        self::assertStringContainsString('password: This value is too short.', $this->commandTester->getDisplay());
         self::assertSame(0, $this->userRepository->count());
     }
 

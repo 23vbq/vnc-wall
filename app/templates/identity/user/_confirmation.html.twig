@@ -1,0 +1,26 @@
+{%- set tones = {
+    brand: {icon: 'bg-brand-surface text-brand', button: 'bg-brand-solid hover:bg-brand-solid-hover'},
+    warning: {icon: 'bg-warning-surface text-warning', button: 'bg-warning-solid hover:bg-warning-solid-hover'},
+    danger: {icon: 'bg-danger-surface text-danger', button: 'bg-danger-solid hover:bg-danger-solid-hover'},
+} -%}
+<turbo-frame id="user-action">
+    {{ form_start(form, {attr: {class: 'flex flex-col gap-3.5 px-7 py-[26px]'}}) }}
+        <div class="flex items-center gap-3">
+            <div aria-hidden="true" class="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full text-[17px] font-bold {{ tones[tone].icon }}">!</div>
+            <h2 id="user-action-title" class="text-[16px] font-semibold text-ink">{{ title }}</h2>
+        </div>
+
+        <p class="text-[13px] leading-[1.55] text-label">{% block message %}{% endblock %}</p>
+
+        {% block fields %}{% endblock %}
+
+        {{ form_errors(form) }}
+
+        <div class="mt-1 flex justify-end gap-2.5">
+            <button type="button" data-action="23vbq--top-layer-bundle--dialog#close"
+                    class="flex h-9 items-center rounded-[7px] border border-line px-4 text-[13px] font-semibold text-label transition-colors hover:border-muted">Cancel</button>
+            <button type="submit"
+                    class="flex h-9 items-center rounded-[7px] px-4 text-[13px] font-semibold text-white transition-colors {{ tones[tone].button }}">{{ submitLabel }}</button>
+        </div>
+    {{ form_end(form) }}
+</turbo-frame>

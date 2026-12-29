@@ -1,0 +1,53 @@
+{%- set voter = 'App\\Identity\\Security\\UserVoter' -%}
+{%- set parameters = {id: user.id, referer: referer} -%}
+{%- set actions = [
+    {label: 'Edit', attribute: constant(voter ~ '::EDIT'), path: path('app_user_edit', parameters), dialog: 'modal-user-edit', tone: 'default'},
+    {label: 'Reset password', attribute: constant(voter ~ '::RESET_PASSWORD'), path: path('app_user_reset_password', parameters), dialog: 'modal-user-action', tone: 'default'},
+    {label: 'Enable', attribute: constant(voter ~ '::ENABLE'), path: path('app_user_enable', parameters), dialog: 'modal-user-action', tone: 'default'},
+    {label: 'Disable', attribute: constant(voter ~ '::DISABLE'), path: path('app_user_disable', parameters), dialog: 'modal-user-action', tone: 'warning'},
+    {label: 'Delete', attribute: constant(voter ~ '::DELETE'), path: path('app_user_delete', parameters), dialog: 'modal-user-action', tone: 'danger'},
+]|filter(action => is_granted(action.attribute, user)) -%}
+
+{% if actions is not empty %}
+    {% if 'buttons' == variant %}
+        {% set tones = {
+            default: 'border-line text-label hover:border-brand hover:text-brand',
+            warning: 'border-line text-label hover:border-warning hover:text-warning',
+            danger: 'border-danger-border text-danger hover:bg-danger-surface',
+        } %}
+        <div class="flex flex-wrap items-center gap-2">
+            {% for action in actions %}
+                <button type="button"
+                        data-action="23vbq--top-layer-bundle--dialog#open"
+                        data-23vbq--top-layer-bundle--dialog-id-param="{{ action.dialog }}"
+                        data-23vbq--top-layer-bundle--dialog-src-param="{{ action.path }}"
+                        class="flex h-[34px] items-center rounded-[7px] border bg-panel px-3.5 text-[12.5px] font-semibold transition-colors {{ tones[action.tone] }}">{{ action.label }}</button>
+            {% endfor %}
+        </div>
+    {% else %}
+        {% set tones = {
+            default: 'text-label hover:bg-surface-hover hover:text-ink',
+            warning: 'text-label hover:bg-warning-surface hover:text-warning',
+            danger: 'text-danger hover:bg-danger-surface',
+        } %}
+        <div class="flex justify-end" data-controller="dropdown">
+            <button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Actions for {{ user.username }}"
+                    popovertarget="user-{{ user.id }}-actions"
+                    data-dropdown-target="trigger"
+                    class="grid h-7 w-7 place-items-center rounded-md text-muted transition-colors hover:bg-surface-hover hover:text-ink"><span class="w-[15px]">{{ source('svg/more.svg') }}</span></button>
+
+            <div popover id="user-{{ user.id }}-actions"
+                 data-dropdown-target="menu"
+                 data-action="keydown.down->dropdown#next:prevent keydown.up->dropdown#previous:prevent"
+                 class="menu fixed inset-auto m-0 w-[172px] rounded-[9px] border border-line bg-panel p-1 shadow-card">
+                {% for action in actions %}
+                    <button type="button"
+                            data-action="dropdown#close 23vbq--top-layer-bundle--dialog#open"
+                            data-23vbq--top-layer-bundle--dialog-id-param="{{ action.dialog }}"
+                            data-23vbq--top-layer-bundle--dialog-src-param="{{ action.path }}"
+                            class="flex w-full items-center rounded-[6px] px-2.5 py-[7px] text-left text-[12.5px] font-medium transition-colors {{ tones[action.tone] }}">{{ action.label }}</button>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+{% endif %}

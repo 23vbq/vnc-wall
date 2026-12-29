@@ -1,0 +1,9 @@
+{% extends 'identity/user/_confirmation.html.twig' %}
+
+{% set title = 'Delete user?' %}
+{% set tone = 'danger' %}
+{% set submitLabel = 'Delete user' %}
+
+{% block message %}Account <b class="text-ink">{{ user.username }}</b> will be deleted permanently. This cannot be undone.{% if user.enabled %} To block access only, disable the account instead.{% endif %}{% endblock %}
+
+{% block fields %}{{ form_row(form.confirmation) }}{% endblock %}

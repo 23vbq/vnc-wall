@@ -1,0 +1,41 @@
+{
+    "controllers": {
+        "@23vbq/top-layer-bundle": {
+            "dialog": {
+                "enabled": true,
+                "fetch": "eager",
+                "autoimport": {
+                    "@23vbq/top-layer-bundle/styles/top-layer.css": true
+                }
+            },
+            "toast": {
+                "enabled": true,
+                "fetch": "lazy",
+                "autoimport": {
+                    "@23vbq/top-layer-bundle/styles/top-layer.css": true
+                }
+            },
+            "top-layer": {
+                "enabled": true,
+                "fetch": "eager",
+                "autoimport": {
+                    "@23vbq/top-layer-bundle/styles/top-layer.css": true
+                }
+            }
+        },
+        "@symfony/ux-turbo": {
+            "turbo-core": {
+                "enabled": true,
+                "fetch": "eager",
+                "autoimport": {
+                    "@symfony/ux-turbo/dist/mercure_stream_source_element.js": true
+                }
+            },
+            "mercure-turbo-stream": {
+                "enabled": false,
+                "fetch": "eager"
+            }
+        }
+    },
+    "entrypoints": []
+}

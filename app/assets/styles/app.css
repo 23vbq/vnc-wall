@@ -1,3 +1,5 @@
+@layer theme, base, top-layer, components, utilities;
+
 @import "tailwindcss";
 
 @theme {
@@ -55,11 +57,81 @@
 
     --shadow-card: 0 8px 30px rgba(24, 20, 38, .08);
     --shadow-panel: 0 1px 3px rgba(24, 20, 38, .05);
+    --shadow-toast: 0 4px 14px rgba(24, 20, 38, .08);
+    --shadow-drawer: -12px 0 32px rgba(24, 20, 38, .12);
 }
 
 @layer base {
     button:not(:disabled),
     [role="button"]:not(:disabled) {
         cursor: pointer;
+    }
+}
+
+:root {
+    --top-layer-bg: var(--color-panel);
+    --top-layer-text: var(--color-ink);
+    --top-layer-muted: var(--color-muted);
+    --top-layer-hover: var(--color-surface-hover);
+    --top-layer-border: var(--color-line);
+    --top-layer-shadow: var(--shadow-card);
+    --top-layer-drawer-shadow: var(--shadow-drawer);
+    --top-layer-backdrop: var(--color-backdrop);
+    --top-layer-backdrop-soft: var(--color-backdrop-soft);
+
+    --top-layer-toast-shadow: var(--shadow-toast);
+
+    --top-layer-toast-success-bg: var(--color-success-surface);
+    --top-layer-toast-success-border: var(--color-success-border);
+    --top-layer-toast-success-title: var(--color-success-strong);
+    --top-layer-toast-success-text: var(--color-success-text);
+    --top-layer-toast-success-bar: var(--color-success-solid);
+
+    --top-layer-toast-error-bg: var(--color-danger-surface);
+    --top-layer-toast-error-border: var(--color-danger-border);
+    --top-layer-toast-error-title: var(--color-danger-strong);
+    --top-layer-toast-error-text: var(--color-danger-text);
+    --top-layer-toast-error-bar: var(--color-danger-solid);
+
+    --top-layer-toast-warning-bg: var(--color-warning-surface);
+    --top-layer-toast-warning-border: var(--color-warning-border);
+    --top-layer-toast-warning-title: var(--color-warning-strong);
+    --top-layer-toast-warning-text: var(--color-warning-text);
+    --top-layer-toast-warning-bar: var(--color-warning-solid);
+
+    --top-layer-toast-info-bg: var(--color-brand-surface);
+    --top-layer-toast-info-border: var(--color-brand-border);
+    --top-layer-toast-info-title: var(--color-brand-strong);
+    --top-layer-toast-info-text: var(--color-brand-text);
+    --top-layer-toast-info-bar: var(--color-brand-solid);
+}
+
+@layer components {
+    .menu {
+        opacity: 0;
+        translate: 0 -4px;
+        transition:
+            opacity .12s ease,
+            translate .12s ease,
+            display .12s allow-discrete,
+            overlay .12s allow-discrete;
+    }
+
+    .menu:popover-open {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    @starting-style {
+        .menu:popover-open {
+            opacity: 0;
+            translate: 0 -4px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .menu {
+            transition-duration: .01ms;
+        }
     }
 }

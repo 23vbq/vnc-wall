@@ -1,0 +1,7 @@
+{% extends 'identity/user/_confirmation.html.twig' %}
+
+{% set title = 'Enable user?' %}
+{% set tone = 'brand' %}
+{% set submitLabel = 'Enable user' %}
+
+{% block message %}Account <b class="text-ink">{{ user.username }}</b> will be able to sign in again with its current password.{% endblock %}

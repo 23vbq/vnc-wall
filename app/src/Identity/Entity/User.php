@@ -32,8 +32,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @var list<Role>
      */
-    #[ORM\Column(type: Types::SIMPLE_ARRAY, enumType: Role::class)]
-    private array $roles = [Role::User];
+    #[ORM\Column(type: Types::SIMPLE_ARRAY, nullable: true, enumType: Role::class)]
+    private array $roles = [];
 
     #[ORM\Column]
     private string $password;
@@ -63,9 +63,23 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->username;
     }
 
+    public function setUsername(string $username): static
+    {
+        $this->username = $username;
+
+        return $this;
+    }
+
     public function getEmail(): string
     {
         return $this->email;
+    }
+
+    public function setEmail(string $email): static
+    {
+        $this->email = $email;
+
+        return $this;
     }
 
     public function getUserIdentifier(): string
@@ -75,7 +89,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getRoles(): array
     {
-        return array_map(static fn (Role $role): string => $role->value, $this->roles);
+        $roles = array_map(static fn (Role $role): string => $role->value, $this->roles);
+
+        return array_values(array_unique([Role::User->value, ...$roles]));
     }
 
     /**
@@ -83,7 +99,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     public function setRoles(array $roles): static
     {
-        $this->roles = array_values(array_unique($roles, \SORT_REGULAR));
+        $additionalRoles = array_filter($roles, static fn (Role $role): bool => Role::User !== $role);
+        $this->roles = array_values(array_unique($additionalRoles, \SORT_REGULAR));
 
         return $this;
     }

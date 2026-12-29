@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Identity\Command;
 
-use App\Identity\Dto\CreateUserData;
+use App\Identity\Dto\UserData;
 use App\Identity\Enum\Role;
 use App\Identity\Service\UserService;
 use Symfony\Component\Console\Attribute\Argument;
@@ -12,6 +12,7 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[AsCommand(name: 'app:user:create', description: 'Create a user')]
@@ -32,8 +33,8 @@ final readonly class CreateUserCommand
         string $username,
         #[Argument(description: 'Email address')]
         string $email,
-        #[Option(description: 'Role to grant, repeatable', suggestedValues: [self::class, 'roleValues'])]
-        array $role = [Role::User->value],
+        #[Option(description: 'Additional role to grant, repeatable', suggestedValues: [self::class, 'roleValues'])]
+        array $role = [],
         #[Option(description: 'Create the account disabled')]
         bool $disabled = false,
     ): int {
@@ -55,20 +56,27 @@ final readonly class CreateUserCommand
             return Command::INVALID;
         }
 
-        $data = new CreateUserData($username, $email, $plainPassword, $roles, !$disabled);
+        $data = new UserData();
+        $data->username = $username;
+        $data->email = $email;
+        $data->roles = $roles;
+        $data->enabled = !$disabled;
 
-        $violations = $this->validator->validate($data);
-        if (\count($violations) > 0) {
-            $messages = [];
-            foreach ($violations as $violation) {
-                $messages[] = \sprintf('%s: %s', $violation->getPropertyPath(), $violation->getMessage());
-            }
+        $messages = [];
+        foreach ($this->validator->validate($data) as $violation) {
+            $messages[] = \sprintf('%s: %s', $violation->getPropertyPath(), $violation->getMessage());
+        }
+        foreach ($this->validator->validate($plainPassword, [new Assert\NotBlank(), new Assert\Length(min: 8, max: 4096)]) as $violation) {
+            $messages[] = \sprintf('password: %s', $violation->getMessage());
+        }
+
+        if ([] !== $messages) {
             $io->error($messages);
 
             return Command::INVALID;
         }
 
-        $user = $this->userService->create($data);
+        $user = $this->userService->create($data, $plainPassword);
 
         $io->success(\sprintf('User "%s" created.', $user->getUsername()));
 
