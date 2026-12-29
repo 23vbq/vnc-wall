@@ -1,3 +1,8 @@
+<button type="button"
+        data-action="dropdown#close 23vbq--top-layer-bundle--dialog#open"
+        data-23vbq--top-layer-bundle--dialog-id-param="modal-account-password"
+        data-23vbq--top-layer-bundle--dialog-src-param="{{ path('app_account_password') }}"
+        class="flex w-full items-center rounded-[6px] px-2.5 py-[7px] text-left text-[12.5px] font-medium text-label transition-colors hover:bg-surface-hover hover:text-ink">Change password</button>
 <form method="post" action="{{ path('app_logout') }}" data-turbo="false">
     <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('logout') }}">
     <button type="submit" class="flex w-full items-center rounded-[6px] px-2.5 py-[7px] text-left text-[12.5px] font-medium text-danger transition-colors hover:bg-danger-surface">Sign out</button>
