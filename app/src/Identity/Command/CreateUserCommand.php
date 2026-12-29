@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Identity\Command;
 
+use App\Identity\Dto\PasswordChangeData;
 use App\Identity\Dto\UserData;
 use App\Identity\Enum\Role;
 use App\Identity\Service\UserService;
@@ -12,7 +13,6 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
-use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[AsCommand(name: 'app:user:create', description: 'Create a user')]
@@ -66,7 +66,7 @@ final readonly class CreateUserCommand
         foreach ($this->validator->validate($data) as $violation) {
             $messages[] = \sprintf('%s: %s', $violation->getPropertyPath(), $violation->getMessage());
         }
-        foreach ($this->validator->validate($plainPassword, [new Assert\NotBlank(), new Assert\Length(min: 8, max: 4096)]) as $violation) {
+        foreach ($this->validator->validatePropertyValue(PasswordChangeData::class, 'newPassword', $plainPassword) as $violation) {
             $messages[] = \sprintf('password: %s', $violation->getMessage());
         }
 

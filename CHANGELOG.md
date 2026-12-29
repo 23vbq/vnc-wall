@@ -33,6 +33,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Users page with a paginated list and account details ([#8](https://github.com/23vbq/vnc-wall/pull/8))
 - Creating and editing users; the password of a new account is generated and shown once ([#8](https://github.com/23vbq/vnc-wall/pull/8))
 - Resetting a password to a generated one, enabling and disabling accounts, and permanently deleting them after typing the username; resetting, disabling and deleting are not available on your own account ([#8](https://github.com/23vbq/vnc-wall/pull/8))
+- Changing your own password from the account menu; other sessions of the account are signed out ([#10](https://github.com/23vbq/vnc-wall/pull/10))
+- Password change throttling: 5 attempts per user per minute ([#10](https://github.com/23vbq/vnc-wall/pull/10))
 
 ### Changed
 
