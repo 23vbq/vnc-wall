@@ -11,6 +11,7 @@ use App\Identity\Repository\UserRepository;
 use App\Identity\Security\UserVoter;
 use App\Identity\Service\PasswordGenerator;
 use App\Identity\Service\UserService;
+use App\Shared\Controller\FrameRequestTrait;
 use App\Shared\Controller\RefererTrait;
 use App\Shared\Form\ConfirmationType;
 use App\Shared\Form\DeleteConfirmationType;
@@ -27,6 +28,7 @@ use Vbq23\TopLayerBundle\Toast\Toaster;
 #[Route(path: '/users')]
 final class UserController extends AbstractController
 {
+    use FrameRequestTrait;
     use RefererTrait;
 
     #[Route(path: '', name: 'app_user_index', methods: ['GET'])]
@@ -226,11 +228,6 @@ final class UserController extends AbstractController
     protected function refererRoutes(): array
     {
         return ['app_user_index', 'app_user_show'];
-    }
-
-    private function isFrameRequest(Request $request, string $frame): bool
-    {
-        return $frame === $request->headers->get('Turbo-Frame');
     }
 
     private function renderActionSuccess(string $refreshFrame, string $refreshUrl): Response
