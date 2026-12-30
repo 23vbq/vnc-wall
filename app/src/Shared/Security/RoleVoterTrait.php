@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Identity\Security;
+namespace App\Shared\Security;
 
 use App\Identity\Enum\Role;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
