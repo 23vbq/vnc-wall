@@ -6,6 +6,7 @@ namespace App\Identity\Security;
 
 use App\Identity\Entity\User;
 use App\Identity\Enum\Role;
+use App\Shared\Security\RoleVoterTrait;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;

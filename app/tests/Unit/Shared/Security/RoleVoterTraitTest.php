@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Unit\Identity\Security;
+namespace App\Tests\Unit\Shared\Security;
 
 use App\Identity\Entity\User;
 use App\Identity\Enum\Role;
-use App\Identity\Security\RoleVoterTrait;
+use App\Shared\Security\RoleVoterTrait;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
